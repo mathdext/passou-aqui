@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  /* Da madrugada à manhã de Natal */
+  --color-noite: #141c4f;
+  --color-noite-funda: #0d1338;
+  --color-anil: #2f3c94;
+  --color-aurora: #dfe2fb;
+  --color-manha: #f5f6ff;
+  --color-panetone: #ffc83a;
+  --color-panetone-claro: #ffe39a;
+  --color-gorro: #cf1f35;
+  --color-tinta: #11173f;
+  --color-tinta-suave: #4b5283;
+
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-caprasimo), "Cooper Black", Georgia, serif;
+  --font-camera: var(--font-vt323), ui-monospace, monospace;
+
+  --text-display: clamp(2.45rem, 1.9rem + 2.1vw, 3.75rem);
+  --text-display--line-height: 1.02;
+  --text-titulo: clamp(2rem, 1.55rem + 2vw, 3.35rem);
+  --text-titulo--line-height: 1.04;
+  --text-subtitulo: clamp(1.35rem, 1.2rem + 0.6vw, 1.7rem);
+  --text-subtitulo--line-height: 1.15;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    background: var(--color-manha);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-tinta);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  summary,
+  label[for],
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-anil);
+    outline-offset: 3px;
+  }
+
+  .sobre-noite :focus-visible {
+    outline-color: var(--color-panetone);
+  }
+
+  ::selection {
+    background: var(--color-panetone);
+    color: var(--color-tinta);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility conteudo {
+  width: 100%;
+  max-width: 77rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* Duas colunas em que o texto segue a margem do conteúdo e a mídia sangra à direita */
+@utility grade-sangrada {
+  --margem: max(2.5rem, calc((min(100vw, 120rem) - 77rem) / 2 + 2.5rem));
+  display: grid;
+  max-width: 120rem;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr);
+  @media (width >= 64rem) {
+    grid-template-columns: calc(var(--margem) + 27rem) minmax(0, 1fr);
+    column-gap: 3rem;
+  }
+  @media (width >= 80rem) {
+    grid-template-columns: calc(var(--margem) + 30rem) minmax(0, 1fr);
+  }
+}
+
+@utility faixa-esquerda {
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  @media (width >= 64rem) {
+    padding-left: var(--margem);
+    padding-right: 0;
+  }
+}
+
+@utility secao {
+  padding-block: clamp(4rem, 8vw, 7.5rem);
+}
+
+@utility sem-barra {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Texto gravado na imagem pela câmera */
+@utility marcacao {
+  font-family: var(--font-camera);
+  color: #fff;
+  text-shadow:
+    1px 1px 0 rgb(0 0 0 / 0.85),
+    -1px 0 0 rgb(0 0 0 / 0.5);
+  font-variant-numeric: tabular-nums;
+}
